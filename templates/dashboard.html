@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Carbonify</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/dashboard.css') }}">
+</head>
+<body>
+  <div class="container">
+    <!-- Sidebar -->
+    <aside class="sidebar">
+      <h2>🌿 CarboMetric</h2>
+      <p>Reduce your footprint</p>
+      <nav>
+        <ul>
+          <li>📄 <a href="{{ url_for('dashboard') }}">Carbon Wallet</a></li>
+          <li>📊 <a href="{{ url_for('dash') }}">Dashboard</a></li>
+          <li>📷 <a href="{{ url_for('scan') }}">Scan Bill</a></li>
+          <li>🏆 <a href="{{ url_for('leaderboard') }}">Leaderboard</a></li>
+          <li>🤖 <a href="{{ url_for('chatbot') }}">AI Assistant</a></li>
+        </ul>
+      </nav>
+      <div class="footer">🌍 Keep reducing!</div>
+    </aside>
+
+    <!-- Main Dashboard -->
+    <main class="dashboard">
+      <header>
+        <h1>Carbon Wallet</h1>
+        <p>Track your environmental impact</p>
+        <button class="leaf-icon">🌱</button>
+      </header>
+
+      <!-- Current Balance -->
+      <section class="balance-card">
+        <h3>Current Balance <span class="tag">This Month</span></h3>
+        <div class="co2-value">2.4 <span>tons CO₂</span></div>
+        <p class="reduction">↓ 14.3% reduction from last month</p>
+        <div class="details">
+          <div>Last Month<br /><strong>2.8</strong></div>
+          <div>Goal<br /><strong>2</strong></div>
+          <div>Annual Target<br /><strong>24.0</strong></div>
+        </div>
+      </section>
+
+      <!-- Monthly Goal Progress -->
+      <section class="goal-progress">
+        <h3>🎯 Monthly Goal Progress</h3>
+        <p>Current: 2.4 tons</p>
+        <div class="progress-bar">
+          <div class="progress-fill" style="width: 120%"></div>
+        </div>
+        <p class="goal-status">You're 0.4 tons over your goal. Keep reducing!</p>
+      </section>
+
+      <!-- Recent Activity -->
+      <section class="recent-activity">
+        <h3>🗓️ Recent Activity</h3>
+
+        <div class="activity-list">
+          <div class="activity-item">
+            <span class="icon">🚗</span>
+            <span class="label">Transport</span>
+            <span class="time">Today</span>
+            <span class="value up">0.2 tons 🔺</span>
+          </div>
+          <div class="activity-item">
+            <span class="icon">🍽️</span>
+            <span class="label">Food</span>
+            <span class="time">Yesterday</span>
+            <span class="value down">0.15 tons 🔻</span>
+          </div>
+          <div class="activity-item">
+            <span class="icon">⚡</span>
+            <span class="label">Electricity</span>
+            <span class="time">2 days ago</span>
+            <span class="value up">0.3 tons 🔺</span>
+          </div>
+          <div class="activity-item">
+            <span class="icon">📦</span>
+            <span class="label">E-commerce</span>
+            <span class="time">3 days ago</span>
+            <span class="value down">0.1 tons 🔻</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Achievements -->
+      <section class="achievements">
+        <h3>🏅 Achievements</h3>
+        <div class="badges">
+          <div class="badge eco">
+            <strong>🌱 Eco Warrior</strong><br />
+            <small>Reduce by 20%</small>
+          </div>
+          <div class="badge goal">
+            <strong>🎯 Goal Achiever</strong><br />
+            <small>Meet monthly target</small>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="{{ url_for('static', filename='js/dashboard.js') }}"></script>
+</body>
+</html>

@@ -1,0 +1,144 @@
+body {
+  margin: 0;
+  font-family: 'Segoe UI', sans-serif;
+  background-color: #0e0e0e;
+  color: #d8f3dc;
+  display: flex;
+  height: 100vh;
+}
+
+.sidebar {
+  width: 220px;
+  background-color: #1b1b1b;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.logo {
+  font-size: 1.5em;
+  font-weight: bold;
+  margin-bottom: 2em;
+  color: #95d5b2;
+}
+
+nav a {
+  display: block;
+  padding: 10px 0;
+  color: #b7e4c7;
+  font-weight: 500;
+  text-decoration: none;
+}
+
+nav a.active,
+nav a:hover {
+  color: #95d5b2;
+}
+
+.footer {
+  font-size: 0.9em;
+  color: #74c69d;
+  margin-top: auto;
+}
+
+.main {
+  flex: 1;
+  padding: 30px;
+  overflow-y: auto;
+}
+
+header h1 {
+  font-size: 2em;
+}
+
+.subtitle {
+  color: #b7e4c7;
+  font-size: 1em;
+  margin-bottom: 2em;
+}
+
+.scan-box {
+  border: 2px dashed #74c69d;
+  padding: 30px;
+  border-radius: 10px;
+  text-align: center;
+  background-color: #141414;
+}
+
+.scan-btn {
+  background-color: #52b788;
+  border: none;
+  color: #fff;
+  font-size: 1em;
+  margin: 10px;
+  padding: 12px 20px;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.scan-info {
+  margin-top: 20px;
+  font-style: italic;
+  color: #fefae0;
+  display: none; /* hidden by default */
+  flex-direction: column;
+  align-items: center;
+}
+
+.loading-spinner {
+  width: 30px;
+  height: 30px;
+  border: 3px solid #40916c;
+  border-top: 3px solid transparent;
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+  margin-bottom: 10px;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.transaction-table {
+  max-width: 900px;
+  margin: 30px auto;
+  overflow-x: auto;
+  background-color: #111; /* black base */
+  border-radius: 10px;
+  box-shadow: 0 0 15px rgba(0, 255, 0, 0.1); /* green glow */
+  padding: 20px;
+}
+
+.transaction-table table {
+  width: 100%;
+  border-collapse: collapse;
+  font-family: 'Segoe UI', sans-serif;
+  color: #c7f5c7; /* soft green text */
+}
+
+.transaction-table th, .transaction-table td {
+  padding: 12px 16px;
+  text-align: left;
+}
+
+.transaction-table th {
+  background-color: #006400; /* dark green */
+  color: #ffffff;
+  border-bottom: 2px solid #00ff88; /* bright green line */
+}
+
+.transaction-table tr:nth-child(even) {
+  background-color: #1a1a1a; /* slightly lighter black */
+}
+
+.transaction-table tr:nth-child(odd) {
+  background-color: #111111;
+}
+
+.transaction-table tr:hover {
+  background-color: #003300; /* greenish hover */
+  transition: 0.3s ease;
+}
