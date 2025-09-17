@@ -100,6 +100,32 @@
           </div>
         </div>
       </section>
+      <!-- Log Activity Button -->
+<!-- Carbon Wallet Box -->
+<div class="box" style="flex: 1; min-width: 250px;">
+  <h3>Carbon Wallet</h3>
+  <div id="wallet-points">Total Points: <span>0</span></div>
+</div>
+
+<!-- Recent Activity Box -->
+<div class="box" style="flex: 2; min-width: 250px;">
+  <h3>Recent Activity</h3>
+  <ul id="activity-list">
+    <!-- Activities will be added here -->
+  </ul>
+
+  <!-- Add Activity Dropdown -->
+  <div style="margin-top: 15px;">
+    <select id="activity-dropdown" class="dropdown">
+      <option value="">-- Select Activity --</option>
+      <option value="Used Bicycle">Used Bicycle (+15 pts)</option>
+      <option value="Planted Tree">Planted Tree (+20 pts)</option>
+      <option value="Avoided Plastic">Avoided Plastic (+10 pts)</option>
+      <option value="Carpool Ride">Carpool Ride (+12 pts)</option>
+    </select>
+    <button onclick="addActivity()">Add</button>
+  </div>
+</div>
     </main>
   </div>
 

@@ -155,15 +155,20 @@ const barChart = new Chart(barCtx, {
     modal.classList.add("hidden");
   };
   
+
+  // Initialize the wallet and activity data
+  let walletPoints = 0;
+
+  // Function to add activity
   function addActivity() {
     const dropdown = document.getElementById('activity-dropdown');
-    const selected = dropdown.value;
-    if (!selected) return;
-
+    const selectedActivity = dropdown.value;
     const activityList = document.getElementById('activity-list');
-    let points = 0;
 
-    switch (selected) {
+    if (!selectedActivity) return;
+
+    let points = 0;
+    switch (selectedActivity) {
       case 'Used Bicycle':
         points = 15; break;
       case 'Planted Tree':
@@ -172,19 +177,19 @@ const barChart = new Chart(barCtx, {
         points = 10; break;
       case 'Carpool Ride':
         points = 12; break;
+      default:
+        points = 0;
     }
 
-    // Add activity to the list
-    const newItem = document.createElement('li');
-    newItem.textContent = `${selected} (+${points} pts)`;
-    activityList.appendChild(newItem);
+    // Add activity to recent activity list
+    const listItem = document.createElement('li');
+    listItem.textContent = `${selectedActivity} (+${points} pts)`;
+    activityList.appendChild(listItem);
 
     // Update wallet points
-    const pointsSpan = document.querySelector('#wallet-points span');
-    let currentPoints = parseInt(pointsSpan.textContent);
-    currentPoints += points;
-    pointsSpan.textContent = currentPoints;
+    walletPoints += points;
+    document.querySelector('#wallet-points span').textContent = walletPoints;
 
+    // Reset dropdown
     dropdown.selectedIndex = 0;
   }
-
